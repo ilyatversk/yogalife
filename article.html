@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Статья — YogaLife</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root { --bg: #F9F6F0; --white: #fff; --text: #5E4B6B; --accent: #9B8BBF; --text-light: #7A6B84; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Lora', serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    h1, h2, h3, nav, button { font-family: 'Montserrat', sans-serif; }
+    a { text-decoration: none; color: inherit; transition: 0.2s; }
+    ul { list-style: none; }
+    .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+    
+    .header { position: sticky; top: 0; background: var(--white); padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 100; }
+    .header__inner { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; color: var(--accent); font-weight: 500; }
+    .nav { display: flex; gap: 20px; }
+    .nav a:hover, .nav a.active { color: var(--accent); }
+    .burger { display: none; flex-direction: column; gap: 4px; cursor: pointer; }
+    .burger span { width: 22px; height: 2px; background: var(--text); }
+    
+    .footer { background: var(--text); color: white; padding: 40px 0 20px; margin-top: 50px; }
+    .footer__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 25px; margin-bottom: 25px; }
+    .footer a { color: rgba(255,255,255,0.85); display: block; margin-bottom: 8px; }
+    .footer a:hover { color: var(--accent); }
+    .footer__bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; opacity: 0.8; }
+    
+    .section { padding: 50px 0; }
+    .article__header { margin-bottom: 30px; }
+    .article__title { font-size: 2rem; margin-bottom: 15px; line-height: 1.3; }
+    .article__meta { display: flex; gap: 20px; color: var(--text-light); font-size: 0.9rem; margin-bottom: 25px; }
+    .article__content { font-size: 1.1rem; color: var(--text-light); line-height: 1.8; }
+    .article__content h2 { color: var(--text); margin: 30px 0 15px; font-size: 1.4rem; }
+    .article__content p { margin-bottom: 20px; }
+    .article__img { width: 100%; height: 300px; background: var(--accent); border-radius: 10px; margin: 25px 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; }
+    .article-tip { margin-top: 30px; padding: 15px; background: var(--white); border-radius: 8px; border-left: 4px solid var(--accent); }
+    
+    .related { margin-top: 50px; padding-top: 30px; border-top: 1px solid rgba(0,0,0,0.05); }
+    .related h3 { margin-bottom: 15px; font-size: 1.2rem; }
+    .related a { display: block; padding: 12px; background: var(--white); margin-bottom: 10px; border-radius: 8px; }
+    .related a:hover { background: var(--accent); color: white; }
+    
+    @media (max-width: 600px) {
+      .burger { display: flex; }
+      .nav { display: none; flex-direction: column; width: 100%; padding: 15px 0; border-top: 1px solid #eee; }
+      .nav.active { display: flex; }
+      .article__title { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">🧘 YogaLife</a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Направления</a>
+        <a href="blog.html" class="active">Блог</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="burger"><span></span><span></span><span></span></div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <article id="article-content">
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><h4>YogaLife</h4><p style="opacity:0.9;font-size:0.95rem">Студия йоги и медитации</p></div>
+        <div><h4>Разделы</h4><a href="index.html">Главная</a><a href="catalog.html">Направления</a><a href="blog.html">Блог</a><a href="contacts.html">Контакты</a></div>
+        <div><h4>Контакты</h4><a href="tel:+79991234567">+7 (999) 123-45-67</a><span style="opacity:0.8">ул. Панфилова, 1</span></div>
+      </div>
+      <div class="footer__bottom">© <span class="current-year">2026</span> YogaLife.</div>
+    </div>
+  </footer>
+
+  <script>
+    const articles = {
+      back: {
+        title: '5 асан для снятия напряжения в спине',
+        date: '18 февраля 2026',
+        author: 'Артем Гулин, инструктор',
+        intro: 'Сидячая работа, стресс и недостаток движения — главные враги здоровой спины. Эти 5 простых асан помогут снять напряжение уже после 10 минут практики. Выполняйте их ежедневно, и вы заметите улучшение осанки и снижение боли.',
+        sections: [
+          { title: '1. Поза ребёнка (Баласана)', text: 'Опуститесь на колени, сядьте на пятки, наклонитесь вперёд и вытяните руки вперёд. Лоб касается пола. Дышите глубоко. Эта поза мягко растягивает позвоночник и расслабляет мышцы спины.' },
+          { title: '2. Кошка-Корова (Марджариасана)', text: 'Встаньте на четвереньки. На вдохе прогните спину, поднимите голову (Корова). На выдохе округлите спину, прижмите подбородок к груди (Кошка). Повторите 10 раз. Упражнение улучшает подвижность позвоночника.' },
+          { title: '3. Поза сфинкса', text: 'Лягте на живот, обопритесь на предплечья, локти под плечами. Мягко прогнитесь, раскрывая грудную клетку. Удерживайте 30 секунд. Асана укрепляет мышцы спины и снимает зажимы в пояснице.' },
+          { title: '4. Скрутка лёжа', text: 'Лягте на спину, согните колени. Опустите колени вправо, руки разведите в стороны, взгляд направьте влево. Задержитесь на 30 секунд, повторите в другую сторону. Скрутки улучшают кровообращение и снимают напряжение.' },
+          { title: '5. Поза согнутой свечи (Випарита Карани)', text: 'Лягте у стены, поднимите ноги вверх по стене, таз близко к стене. Руки вдоль тела. Расслабьтесь на 3-5 минут. Поза снимает усталость, улучшает отток крови от ног и расслабляет поясницу.' }
+        ],
+        tip: '💡 <strong>Совет:</strong> Выполняйте асаны медленно, без резких движений. Если чувствуете боль — уменьшите амплитуду. Регулярность важнее интенсивности!',
+        icon: '🧘‍♀️',
+        related: [
+          { title: '🕯️ Как начать медитировать: гид для новичков', link: 'article.html?post=meditation' },
+          { title: '🥗 Питание до и после практики йоги', link: 'article.html?post=nutrition' }
+        ]
+      },
+      meditation: {
+        title: 'Как начать медитировать: гид для новичков',
+        date: '12 февраля 2026',
+        author: 'Арина Евгеньевна, инструктор',
+        intro: 'Медитация — это не про «отключение мыслей», а про наблюдение за ними без оценки. Начать проще, чем кажется: достаточно 5 минут в день и немного терпения. Вот пошаговый план для первых шагов.',
+        sections: [
+          { title: '1. Выберите место и время', text: 'Найдите тихий уголок, где вас не побеспокоят. Утро — идеальное время: ум ещё свежий, а день не успел наполниться заботами. Но если удобно вечером — медитируйте вечером.' },
+          { title: '2. Примите удобную позу', text: 'Сядьте на стул, на пол со скрещенными ногами или на подушку для медитации. Спина прямая, но не напряжённая. Руки на коленях или на бёдрах. Главное — комфорт, чтобы не отвлекаться на неудобства.' },
+          { title: '3. Сфокусируйтесь на дыхании', text: 'Закройте глаза. Наблюдайте за вдохом и выдохом. Не меняйте дыхание, просто замечайте: как воздух входит, как выходит. Если мысли уводят — мягко возвращайте внимание к дыханию.' },
+          { title: '4. Начните с 3-5 минут', text: 'Не стремитесь сразу сидеть 20 минут. Начните с 3-5 минут и постепенно увеличивайте время. Лучше 5 минут каждый день, чем 30 минут раз в неделю.' },
+          { title: '5. Не оценивайте результат', text: '«Я плохо медитирую, мысли лезут» — это нормально. Медитация — это практика возвращения внимания. Каждый раз, когда вы заметили, что отвлеклись, и вернулись к дыханию — это и есть успех.' }
+        ],
+        tip: '🎧 <strong>Помощь для старта:</strong> Используйте приложения с таймером или guided-медитациями (Headspace, Insight Timer). Но помните: лучший инструмент — это ваше собственное внимание.',
+        icon: '🕯️',
+        related: [
+          { title: '🧘‍♀️ 5 асан для снятия напряжения в спине', link: 'article.html?post=back' },
+          { title: '🥗 Питание до и после практики йоги', link: 'article.html?post=nutrition' }
+        ]
+      },
+      nutrition: {
+        title: 'Питание до и после практики йоги',
+        date: '5 февраля 2026',
+        author: 'Елизавета Ветохина, нутрициолог',
+        intro: 'То, что мы едим, влияет на качество практики. Лёгкость в теле, ясность ума и быстрое восстановление зависят от правильного тайминга и выбора продуктов. Разберём, что и когда есть, чтобы йога приносила максимум пользы.',
+        sections: [
+          { title: 'За 2-3 часа до практики', text: 'Если у вас есть время на полноценный приём пищи, выберите лёгкие, но питательные блюда: гречка с овощами, запечённая рыба, салат с киноа. Избегайте тяжёлой, жирной и острой еды — она замедляет пищеварение и создаёт дискомфорт в асанах.' },
+          { title: 'За 30-60 минут до практики', text: 'Если поесть заранее не получилось, перекусите чем-то лёгким: банан, горсть орехов, йогурт, финики. Эти продукты дадут быструю энергию, не перегружая желудок. Избегайте кофеина — он может вызвать дрожь и затруднить глубокое дыхание.' },
+          { title: 'Во время практики', text: 'Пейте воду небольшими глотками, если чувствуете жажду. Но старайтесь не пить много — это может нарушить баланс в скрутках и наклонах. Травяной чай комнатной температуры — отличный вариант для долгих практик.' },
+          { title: 'Сразу после практики', text: 'В первые 30 минут после занятия тело особенно восприимчиво к питательным веществам. Выпейте тёплой воды с лимоном или имбирём — это поможет вывести токсины и запустить пищеварение.' },
+          { title: 'Через 30-60 минут после практики', text: 'Приём пищи после йоги должен быть сбалансированным: белки + сложные углеводы + клетчатка. Примеры: омлет с овощами, чечевичный суп, творог с ягодами. Избегайте тяжёлых десертов и фастфуда — они сведут на нет пользу от практики.' }
+        ],
+        tip: '🍵 <strong>Бонус-рецепт:</strong> «Золотое молоко» — тёплое растительное молоко с куркумой, имбирём и мёдом. Идеальный напиток после вечерней практики: успокаивает, снимает воспаление и улучшает сон.',
+        icon: '🥗',
+        related: [
+          { title: '🧘‍♀️ 5 асан для снятия напряжения в спине', link: 'article.html?post=back' },
+          { title: '🕯️ Как начать медитировать: гид для новичков', link: 'article.html?post=meditation' }
+        ]
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const postKey = params.get('post') || 'back';
+      const article = articles[postKey] || articles.back;
+
+      const sectionsHTML = article.sections.map(s => 
+        `<h2>${s.title}</h2><p>${s.text}</p>`
+      ).join('');
+
+      const relatedHTML = article.related.map(r => 
+        `<a href="${r.link}">${r.title}</a>`
+      ).join('');
+
+      document.getElementById('article-content').innerHTML = `
+        <header class="article__header">
+          <h1 class="article__title">${article.title}</h1>
+          <div class="article__meta">
+            <span>📅 ${article.date}</span>
+            <span>✍️ ${article.author}</span>
+          </div>
+        </header>
+        <div class="article__content">
+          <p>${article.intro}</p>
+          ${sectionsHTML}
+          <div class="article-tip">${article.tip}</div>
+        </div>
+        <section class="related">
+          <h3>Читайте также</h3>
+          ${relatedHTML}
+        </section>
+      `;
+
+      document.title = `${article.title} — YogaLife`;
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

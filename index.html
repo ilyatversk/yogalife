@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YogaLife — Студия йоги и медитации</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">🧘 YogaLife</a>
+      
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="catalog.html" class="nav-link">Направления</a>
+        <a href="blog.html" class="nav-link">Блог</a>
+        <a href="contacts.html" class="nav-link">Контакты</a>
+      </nav>
+      
+      <div class="header__actions">
+        <input type="search" class="search-input" placeholder="Поиск...">
+        <div class="cart-icon" title="Ваше расписание">
+          📅 <span class="cart-count">0</span>
+        </div>
+        <div class="burger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero__title">Гармония тела и разума</h1>
+        <p class="hero__subtitle">Персональные и групповые занятия йогой, медитации и онлайн-курсы для вашего благополучия</p>
+        <a href="catalog.html" class="btn">Выбрать занятие</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title">Почему выбирают нас</h2>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon">🌿</div>
+            <h3>Эко-пространство</h3>
+            <p>Уютная студия с натуральными материалами и чистым воздухом</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">👨‍🏫</div>
+            <h3>Опытные инструкторы</h3>
+            <p>Сертифицированные преподаватели с международным опытом</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">📱</div>
+            <h3>Онлайн-доступ</h3>
+            <p>Занимайтесь из дома через нашу платформу в любое время</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title">Популярные направления</h2>
+        <div class="cards-grid">
+          <article class="card" data-category="hatha">
+            <div class="card__image">🧘</div>
+            <div class="card__content">
+              <h3 class="card__title">Хатха-йога</h3>
+              <div class="card__meta">
+                <span>🔰 Новичок</span>
+                <span>⏱ 60 мин</span>
+              </div>
+              <p class="card__description">Базовая практика для развития гибкости, силы и баланса</p>
+              <div class="card__price">5000 ₽</div>
+              <div class="card__actions">
+                <a href="product.html" class="btn btn-outline card__btn">Подробнее</a>
+                <button class="btn card__btn btn-book">Записаться</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="vinyasa">
+            <div class="card__image">🌊</div>
+            <div class="card__content">
+              <h3 class="card__title">Виньяса-флоу</h3>
+              <div class="card__meta">
+                <span>🔸 Средний</span>
+                <span>⏱ 75 мин</span>
+              </div>
+              <p class="card__description">Динамичная практика с плавными переходами между асанами</p>
+              <div class="card__price">7500 ₽</div>
+              <div class="card__actions">
+                <a href="product.html" class="btn btn-outline card__btn">Подробнее</a>
+                <button class="btn card__btn btn-book">Записаться</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="meditation">
+            <div class="card__image">🕯️</div>
+            <div class="card__content">
+              <h3 class="card__title">Медитация</h3>
+              <div class="card__meta">
+                <span>✅ Любой</span>
+                <span>⏱ 30 мин</span>
+              </div>
+              <p class="card__description">Практики осознанности для снижения стресса и ясности ума</p>
+              <div class="card__price">4000 ₽</div>
+              <div class="card__actions">
+                <a href="product.html" class="btn btn-outline card__btn">Подробнее</a>
+                <button class="btn card__btn btn-book">Записаться</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="text-center mt-20">
+          <a href="catalog.html" class="btn btn-outline">Смотреть все направления</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title">Практикуйте сейчас</h2>
+        <div class="meditation-timer">
+          <h3>⏱ Таймер медитации</h3>
+          <div class="timer-display">00:00</div>
+          <div class="timer-controls">
+            <button class="timer-btn" data-minutes="1">1 мин</button>
+            <button class="timer-btn" data-minutes="5">5 мин</button>
+            <button class="timer-btn" data-minutes="10">10 мин</button>
+          </div>
+          <div class="timer-controls">
+            <button class="btn timer-start">▶ Старт</button>
+            <button class="btn btn-outline timer-pause">⏸ Пауза</button>
+            <button class="btn btn-outline timer-reset">↺ Сброс</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="newsletter">
+          <h3>📬 Получайте практики на почту</h3>
+          <p>Подпишитесь и получите бесплатный гайд «5 асан для утренней энергии»</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Спасибо за подписку! 🙏');">
+            <input type="email" placeholder="Ваш email" required>
+            <button type="submit" class="btn">Подписаться</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="logo">🧘 YogaLife</a>
+          <p class="footer__about">Студия йоги и медитации для гармонии тела и души</p>
+        </div>
+        <div class="footer__links">
+          <h4>Разделы</h4>
+          <ul>
+            <li><a href="catalog.html">Направления</a></li>
+            <li><a href="blog.html">Блог</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="footer__links">
+          <h4>Контакты</h4>
+          <ul>
+            <li>📍 ул. Панфилова, 1</li>
+            <li>📞 +7 (999) 123-45-67</li>
+            <li>✉️ hello@yogalife.ru</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span class="current-year">2026</span> YogaLife.<span id="developer-name"></span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — YogaLife</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #F9F6F0;
+      --white: #fff;
+      --text: #5E4B6B;
+      --accent: #9B8BBF;
+      --text-light: #7A6B84;
+      --font-main: 'Lora', Georgia, serif;
+      --font-ui: 'Montserrat', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; transition: 0.2s; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    h1, h2, h3, h4, button, .nav, .ui-font { font-family: var(--font-ui); font-weight: 400; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 24px;
+      background: var(--accent);
+      color: white;
+      border: 2px solid var(--accent);
+      border-radius: 25px;
+      cursor: pointer;
+      font-family: var(--font-ui);
+      transition: 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-outline { background: transparent; color: var(--accent); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .card {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card-img {
+      height: 150px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2.5rem;
+    }
+    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .card-title { font-size: 1.2rem; margin-bottom: 8px; }
+    .card-text { color: var(--text-light); font-size: 0.95rem; margin-bottom: 15px; flex: 1; }
+    .card-price { font-size: 1.3rem; color: var(--accent); font-weight: 500; margin-bottom: 15px; }
+    .card-meta { display: flex; gap: 10px; font-size: 0.85rem; color: var(--text-light); margin-bottom: 10px; flex-wrap: wrap; }
+
+    .header {
+      position: sticky; top: 0; background: var(--white);
+      padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 100;
+    }
+    .header__inner { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; color: var(--accent); font-weight: 500; }
+    .nav { display: flex; gap: 20px; }
+    .nav a:hover, .nav a.active { color: var(--accent); }
+    .header__actions { display: flex; align-items: center; gap: 15px; }
+
+    .section { padding: 50px 0; }
+    .section__title { text-align: center; font-size: 1.8rem; margin-bottom: 30px; }
+
+    .footer { background: var(--text); color: white; padding: 40px 0 20px; margin-top: 50px; }
+    .footer__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 25px; margin-bottom: 25px; }
+    .footer a { color: rgba(255,255,255,0.85); display: block; margin-bottom: 8px; }
+    .footer a:hover { color: var(--accent); }
+    .footer__bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; opacity: 0.8; }
+
+    .catalog-layout { display: grid; grid-template-columns: 220px 1fr; gap: 25px; }
+    .filters { background: var(--white); padding: 20px; border-radius: 10px; height: fit-content; }
+    .filters h4 { margin-bottom: 15px; font-size: 1.1rem; }
+    .filters a { display: block; padding: 8px 0; color: var(--text); transition: 0.2s; }
+    .filters a:hover, .filters a.active { color: var(--accent); padding-left: 5px; }
+
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .catalog-layout { grid-template-columns: 1fr; }
+      .filters { display: flex; overflow-x: auto; gap: 15px; padding: 15px; }
+      .filters h4 { display: none; }
+      .filters a { white-space: nowrap; padding: 0; margin: 0; }
+      .filters a:hover { padding-left: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .burger { display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+      .burger span { width: 22px; height: 2px; background: var(--text); }
+      
+      .nav { display: none; flex-direction: column; width: 100%; padding: 15px 0; border-top: 1px solid rgba(0,0,0,0.05); }
+      .nav.active { display: flex; }
+      
+      .header__actions { order: 3; width: 100%; justify-content: space-between; margin-top: 12px; }
+    }
+    
+    html { scroll-behavior: smooth; }
+    .card { scroll-margin-top: 100px; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">🧘 YogaLife</a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html" class="active">Направления</a>
+        <a href="blog.html">Блог</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="header__actions">
+        <div class="cart">📅 <span class="cart-count">0</span></div>
+        <div class="burger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <h1 class="section__title">Направления занятий</h1>
+    
+    <div class="catalog-layout">
+      <aside class="filters">
+        <h4>Категории</h4>
+        <a href="#" class="active">Все направления</a>
+        <a href="#hatha">Хатха-йога</a>
+        <a href="#vinyasa">Виньяса-флоу</a>
+        <a href="#meditation">Медитация</a>
+        <a href="#kundalini">Кундалини</a>
+      </aside>
+      
+      <div class="grid-3">
+        <article class="card" id="hatha">
+          <div class="card-img">🧘‍♀️</div>
+          <div class="card-body">
+            <h3 class="card-title">Хатха-йога</h3>
+            <div class="card-meta"><span>🔰 Новичок</span><span>⏱ 60 мин</span></div>
+            <p class="card-text">Базовая практика для развития гибкости и силы</p>
+            <div class="card-price">5000 ₽</div>
+            <a href="product.html?product=hatha" class="btn btn-outline">Подробнее</a>
+          </div>
+        </article>
+
+        <article class="card" id="vinyasa">
+          <div class="card-img">🌊</div>
+          <div class="card-body">
+            <h3 class="card-title">Виньяса</h3>
+            <div class="card-meta"><span>🔸 Средний</span><span>⏱ 75 мин</span></div>
+            <p class="card-text">Динамичная практика с плавными переходами</p>
+            <div class="card-price">7500 ₽</div>
+            <a href="product.html?product=vinyasa" class="btn btn-outline">Подробнее</a>
+          </div>
+        </article>
+
+        <article class="card" id="meditation">
+          <div class="card-img">🕯️</div>
+          <div class="card-body">
+            <h3 class="card-title">Медитация</h3>
+            <div class="card-meta"><span>✅ Любой</span><span>⏱ 30 мин</span></div>
+            <p class="card-text">Практики осознанности для снижения стресса</p>
+            <div class="card-price">4000 ₽</div>
+            <a href="product.html?product=meditation" class="btn btn-outline">Подробнее</a>
+          </div>
+        </article>
+
+        <article class="card" id="kundalini">
+          <div class="card-img">🔥</div>
+          <div class="card-body">
+            <h3 class="card-title">Кундалини</h3>
+            <div class="card-meta"><span>🔥 Продвинутый</span><span>⏱ 90 мин</span></div>
+            <p class="card-text">Работа с энергией, дыханием и мантрами</p>
+            <div class="card-price">6000 ₽</div>
+            <a href="product.html?product=kundalini" class="btn btn-outline">Подробнее</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><h4>YogaLife</h4><p style="opacity:0.9;font-size:0.95rem">Студия йоги и медитации</p></div>
+        <div><h4>Разделы</h4><a href="index.html">Главная</a><a href="blog.html">Блог</a><a href="contacts.html">Контакты</a></div>
+        <div><h4>Контакты</h4><a href="tel:+79991234567">+7 (999) 123-45-67</a><span style="opacity:0.8">ул. Панфилова, 1</span></div>
+      </div>
+      <div class="footer__bottom">© <span class="current-year">2026</span> YogaLife.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
